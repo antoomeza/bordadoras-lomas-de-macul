@@ -1,0 +1,55 @@
+/* ===== Sobre el proyecto: bordado fijo y textos que van pasando ===== */
+body.proyecto { --mh: clamp(28px, 2.78vw, 40px); }
+
+.pbloque { container-type: inline-size; width: 100%; max-width: 1440px; margin: 0 auto; --u: calc(100cqw / 1440); }
+.escena { display: grid; align-content: center; align-items: start; padding-block: calc(var(--u) * 40); }
+
+.fig img { display: block; width: 100%; height: auto; }
+.txts { margin-top: calc(var(--u) * 11); }
+.txt { font-size: clamp(14px, calc(var(--u) * 16), 20px); line-height: 1.4; max-width: calc(var(--u) * 400); }
+.txt p { margin: 0; }
+.txt p + p { margin-top: 1.4em; }
+.txt b { font-weight: 700; }
+.txt i { font-style: italic; }
+
+/* Rótulo azul con la tipografía propia */
+.tit {
+  --fs: clamp(34px, calc(var(--u) * 62), 62px);
+  display: inline-block; height: calc(var(--fs) * .629); padding: 0 calc(var(--fs) * .16);
+  margin-bottom: calc(var(--u) * 25 + 0px);
+  font-size: var(--fs); color: var(--crema); white-space: nowrap;
+  position: relative; isolation: isolate;
+}
+.tit::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: calc(var(--fs) * -.04); bottom: calc(var(--fs) * -.04); background: var(--forma) 0 0 / 100% 100% no-repeat; }
+.tit > span { display: block; height: 100%; line-height: calc(.629 + .25 + .04); }
+
+/* Escritorio: el bordado y los textos quedan a cada lado */
+.pbloque.izq .escena { grid-template-columns: calc(var(--u) * 424) calc(var(--u) * 400); column-gap: calc(var(--u) * 112); padding-left: calc(var(--u) * 260); }
+.pbloque.der .escena { grid-template-columns: calc(var(--u) * 400) calc(var(--u) * 401); column-gap: calc(var(--u) * 136); padding-left: calc(var(--u) * 260); }
+.pbloque.der .txts { order: 1; }
+.pbloque.der .fig { order: 2; }
+
+/* Con JavaScript: la escena queda fija y los textos se turnan */
+.js .pbloque { height: calc(100svh - var(--mh) + (var(--n, 1) - 1) * 70svh); }
+.js .pbloque[data-n="2"] { --n: 2; }
+.js .pbloque[data-n="3"] { --n: 3; }
+.js .escena { position: sticky; top: var(--mh); height: calc(100svh - var(--mh)); min-height: 520px; }
+.js .txts { display: grid; }
+.js .txt { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease, visibility 0s .5s; }
+.js .txt.on { opacity: 1; visibility: visible; transform: none; transition: opacity .5s ease .1s, transform .5s ease .1s; }
+.txt + .txt { margin-top: 0; }
+html:not(.js) .txt + .txt { margin-top: calc(var(--u) * 80); }
+@media (prefers-reduced-motion: reduce) { .js .txt, .js .txt.on { transition: none; transform: none; } }
+
+/* Celular y tableta: imagen arriba, texto debajo */
+@media (max-width: 900px) {
+  .pbloque { --u: 1px; }
+  .pbloque .escena, .pbloque.izq .escena, .pbloque.der .escena { display: flex; flex-direction: column; align-items: stretch; gap: 18px; padding: 20px 20px 24px; }
+  .js .escena { min-height: 0; }
+  .fig, .pbloque.der .fig { order: 0; display: grid; place-items: center; }
+  .fig img { width: auto; max-width: 100%; max-height: min(36svh, 78vw); }
+  .txts, .pbloque.der .txts { order: 1; margin-top: 0; }
+  .txt { max-width: none; font-size: 15px; }
+  .tit { --fs: 36px; margin-bottom: 14px; }
+  .txt p + p { margin-top: 1em; }
+}

@@ -1,0 +1,41 @@
+/* ===== Dónde encontrarlas ===== */
+body.donde { min-height: 100svh; display: flex; flex-direction: column; }
+.dd { flex: 1; container-type: inline-size; width: 100%; max-width: 1440px; margin: 0 auto; --u: calc(100cqw / 1440); }
+.in { padding: calc(var(--u) * 99) calc(var(--u) * 104) calc(var(--u) * 100); font-size: clamp(14px, calc(var(--u) * 16), 20px); line-height: 1.4; }
+.dd p { margin: 0; }
+
+.tit, .etq { display: block; width: max-content; font-weight: normal; color: var(--crema); white-space: nowrap; }
+.tit { --fs: clamp(34px, calc(var(--u) * 62), 62px); height: calc(var(--fs) * .629); padding: 0 calc(var(--fs) * .16); font-size: var(--fs); }
+.tit, .etq { position: relative; isolation: isolate; }
+.tit::before, .etq::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: calc(var(--fs) * var(--et, 0) * -1); bottom: calc(var(--fs) * var(--eb, 0) * -1); background: var(--forma) 0 0 / 100% 100% no-repeat; }
+.tit { --forma: url(../assets/icons/forma-donde-titulo.svg); --et: .04; --eb: .04; }
+.etq { --et: .06; --eb: .06; }
+.etq.f { --forma: url(../assets/icons/forma-donde-fundacion.svg); }
+.etq.m { --forma: url(../assets/icons/forma-donde-muestra.svg); }
+.etq.j { --forma: url(../assets/icons/forma-donde-juana.svg); --et: .03; --eb: .03; }
+.tit > span { display: block; height: 100%; line-height: calc(.629 + .25 + .04); }
+.etq { --fs: clamp(22px, calc(var(--u) * 40), 40px); height: calc(var(--fs) * .75); padding: 0 calc(var(--fs) * .25); font-size: var(--fs); }
+.etq > span { display: block; height: 100%; line-height: calc(.75 + .25 + .08); }
+
+.dd .d-intro { margin-top: calc(var(--u) * 25); max-width: calc(var(--u) * 381); }
+.cols { display: grid; grid-template-columns: calc(var(--u) * 364) calc(var(--u) * 298) calc(var(--u) * 364); column-gap: calc(var(--u) * 103); margin-top: calc(var(--u) * 69); }
+.col:nth-child(1) { margin-right: 0; }
+.col:nth-child(3) { margin-left: calc(var(--u) * 0); }
+.col > p:not(.enlace) { margin-top: calc(var(--u) * 28); max-width: calc(var(--u) * 354); }
+.dd .enlace { display: flex; align-items: center; gap: calc(var(--u) * 12); margin-top: calc(var(--u) * 37); color: inherit; text-decoration: none; }
+.enlace svg { flex: none; height: clamp(22px, calc(var(--u) * 28), 28px); width: auto; }
+a.enlace:hover span { text-decoration: underline; }
+a.enlace:focus-visible { outline: 3px solid var(--rosa); outline-offset: 4px; }
+.dd .col:nth-child(2) .enlace { margin-top: calc(var(--u) * 37); }
+
+@media (max-width: 900px) {
+  .dd { --u: 1px; }
+  .in { padding: 40px 20px 56px; font-size: 15px; }
+  .tit { --fs: 34px; }
+  .etq { --fs: 26px; }
+  .cols { grid-template-columns: 1fr; row-gap: 40px; margin-top: 40px; }
+  .dd .d-intro { max-width: none; }
+  .etq { white-space: normal; }
+  .col > p:not(.enlace) { max-width: none; margin-top: 18px; }
+  .dd .enlace { margin-top: 20px; }
+}

@@ -5,33 +5,46 @@ button { font: inherit; border-radius: 0; }
 .etq {
   box-sizing: border-box; display: inline-block; height: 30px; padding: 0 10px;
   font-family: "Bordadoras", sans-serif; text-transform: uppercase; font-weight: normal; font-size: 30px;
-  color: var(--crema); background: var(--rosa); border: 0; white-space: nowrap; text-decoration: none;
+  color: var(--crema); background: none; border: 0; white-space: nowrap; text-decoration: none;
+  position: relative; isolation: isolate;
 }
-.etq > span { display: block; height: 100%; line-height: 1.21; }
-.etq.azul { background: var(--azul); }
-.etq.crema { background: var(--crema); color: var(--azul); }
+.etq::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: var(--et, -1.5px); bottom: var(--eb, -1.5px); background: var(--forma) 0 0 / 100% 100% no-repeat; }
+.etq > span { display: block; height: 100%; line-height: 1.27; }
+.etq.crema { color: var(--azul); }
 button.etq, a.etq { cursor: pointer; }
 button.etq:hover, a.etq:hover { filter: brightness(.92); }
+
+/* formas de cada rótulo */
+.f-obra { --forma: url(../assets/icons/forma-ap-obra.svg); }
+.f-aporte { --forma: url(../assets/icons/forma-ap-aporte.svg); }
+.f-aut { --forma: url(../assets/icons/forma-ap-autorizaciones.svg); }
+.f-enviar { --forma: url(../assets/icons/forma-ap-enviar.svg); }
+.f-comparte { --forma: url(../assets/icons/forma-ap-comparte.svg); --et: 0; --eb: 0; }
+.f-ayudanos { --forma: url(../assets/icons/forma-ap-ayudanos.svg); }
+.f-gracias { --forma: url(../assets/icons/forma-ap-gracias.svg); }
+.f-contribuir { --forma: url(../assets/icons/forma-ap-contribuir.svg); }
+.f-volver { --forma: url(../assets/icons/forma-ap-volver.svg); }
+.f-ahorano { --forma: url(../assets/icons/forma-ap-ahora-no.svg); }
 
 /* ----- Avisos (ventana sobre la página) ----- */
 .aviso { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; padding: 16px; background: rgba(46, 89, 159, .55); overflow: auto; }
 .aviso.abierto { display: grid; }
-.aviso-caja { width: min(608px, 100%); background: var(--rosa); color: var(--crema); padding: 36px clamp(20px, 8.4%, 51px) 42px; font-size: 16px; line-height: normal; }
+.aviso-caja { width: min(608px, 100%); background: var(--forma-caja) 0 0 / 100% 100% no-repeat; color: var(--crema); padding: 36px clamp(20px, 8.4%, 51px) 42px; font-size: 16px; line-height: normal; }
 .aviso-tit { display: flex; justify-content: center; margin-bottom: 29px; }
-.aviso-tit .etq { background: var(--azul); height: 30px; font-size: 30px; max-width: 100%; white-space: normal; }
+.aviso-tit .etq { height: 30px; font-size: 30px; max-width: 100%; white-space: normal; }
 .aviso-caja p { margin: 0 0 10px; }
 .aviso-caja p.fuerte { font-weight: 700; }
 .aviso-caja b { font-weight: 700; }
 .aviso-botones { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 30px; }
 .aviso-botones.centro { justify-content: center; margin-top: 38px; }
-.aviso .etq.azul:hover { background: var(--azul); filter: brightness(1.15); }
+.aviso .etq.azul:hover { filter: brightness(1.15); }
 
 /* ----- Página del formulario ----- */
 body.aportar { background: var(--crema); }
 .ap-cab { display: flex; justify-content: center; margin-top: 100px; }
-.ap-tit { --fs: clamp(34px, 4.17vw, 60px); height: calc(var(--fs) * .8334); padding: 0 10px; font-size: var(--fs); }
+.ap-tit { --fs: clamp(34px, 4.17vw, 60px); height: calc(var(--fs) * .8334); padding: 0 12px; font-size: var(--fs); }
 .ap-tit > span { line-height: calc(.8334 + .28); }
-.ap-panel { width: min(816px, calc(100% - 32px)); margin: 58px auto 0; background: var(--azul); color: var(--crema); padding: 45px clamp(20px, 6.7vw, 55px) 83px; font-size: 16px; line-height: normal; }
+.ap-panel { width: min(816px, calc(100% - 32px)); margin: 58px auto 0; background: url(../assets/icons/forma-ap-panel.svg) 0 0 / 100% 100% no-repeat; color: var(--crema); padding: 52px clamp(20px, 6.7vw, 55px) 90px; font-size: 16px; line-height: normal; }
 .ap-panel p { margin: 0; }
 .ap-intro p + p { margin-top: 16px; }
 .ap-intro b { font-weight: 700; }

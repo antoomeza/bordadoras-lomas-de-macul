@@ -78,11 +78,13 @@ body {
 .titulo span {
   display: block;
   height: .708em;
-  padding: .185em .21em 0;
-  background: var(--rosa);
+  padding: .222em .21em 0;
+  position: relative; isolation: isolate;
   color: var(--crema);
   line-height: .55;
 }
+.titulo span::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(../assets/icons/forma-titulo-1.svg) 0 0 / 100% 100% no-repeat; }
+.titulo span + span::before { background-image: url(../assets/icons/forma-titulo-2.svg); }
 
 /* ===== Texto de introducción ===== */
 .intro {
@@ -102,7 +104,7 @@ body {
 
 /* ===== Cita ===== */
 .cita {
-  background: var(--azul);
+  background: url(../assets/icons/forma-cita.svg) 0 0 / 100% 100% no-repeat;
   color: var(--crema);
   font-style: italic;
   padding: clamp(32px, 3.6vw, 52px) 24px clamp(32px, 3.9vw, 56px);
@@ -133,19 +135,28 @@ body {
 .tarjeta .duo { opacity: 0; transition: opacity .25s ease; }
 .tarjeta:hover .duo, .tarjeta:focus-visible .duo { opacity: 1; }
 .tarjeta .etiqueta {
-  position: absolute; left: 0; right: 0; top: 100%;
-  margin-top: 1.42cqw;
+  position: absolute; left: 50%; top: 100%;
+  transform: translateX(-50%);
+  margin-top: calc(1.42cqw + var(--dy, 0cqw));
   display: grid; place-items: center;
-  height: 1em;
-  padding-top: .16em; /* ajuste fino de centrado vertical */
+  width: calc(var(--lw) * 1cqw); height: calc(var(--lh) * 1cqw);
+  padding-top: .12em; /* ajuste fino de centrado vertical */
   font-size: 3.05cqw;
-  background: var(--rosa);
+  isolation: isolate;
   color: var(--crema);
   line-height: 1;
   white-space: nowrap;
 }
+/* la forma ya viene girada: se contragira para que quede como en el diseño */
+.tarjeta .etiqueta::before {
+  content: ""; position: absolute; z-index: -1;
+  left: 50%; top: 50%;
+  width: calc(var(--bw) * 1cqw); height: calc(var(--bh) * 1cqw);
+  transform: translate(-50%, -50%) rotate(calc(var(--r) * -1));
+  background: var(--forma) 0 0 / 100% 100% no-repeat;
+}
 
-.pie { height: clamp(40px, 5.8vw, 84px); background: var(--azul); }
+.pie { height: clamp(46px, 6.6vw, 95px); background: url(../assets/icons/forma-footer.svg) 0 0 / 100% 100% no-repeat; }
 
 /* ===== Móvil y tablet ===== */
 @media (max-width: 800px) {
@@ -157,5 +168,6 @@ body {
 
   .accesos { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; gap: 100px; padding: 64px 0 90px; }
   .tarjeta { position: static; width: min(78vw, 300px); transform: rotate(var(--r)); }
-  .tarjeta .etiqueta { font-size: 30px; margin-top: 20px; }
+  .tarjeta .etiqueta { font-size: 30px; margin-top: 20px; width: calc(var(--lw) * 9.84px); height: calc(var(--lh) * 9.84px); }
+  .tarjeta .etiqueta::before { width: calc(var(--bw) * 9.84px); height: calc(var(--bh) * 9.84px); }
 }

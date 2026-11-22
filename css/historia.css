@@ -29,7 +29,7 @@
   padding: 0 .25em;
   text-align: center;
   /* interlineado calculado: centra el texto de la tipografía dentro de su rectángulo */
-  line-height: calc(var(--h) / var(--fs) + .28);
+  line-height: calc(var(--h) / var(--fs) + .28 + 2 * var(--d, 0) / var(--fs));
   white-space: nowrap;
   color: var(--crema);
   z-index: 2; /* siempre por encima de las cajas rosadas */
@@ -71,7 +71,7 @@
 
 /* Bandas azules */
 .banda, .fondo-azul { position: absolute; left: 0; width: 100%; top: calc(var(--y) * var(--u)); background: var(--azul); }
-.banda { height: calc(52 * var(--u)); }
+.banda { height: calc(82 * var(--u)); background: url(../assets/icons/forma-banda.svg) 0 0 / 100% 100% no-repeat; }
 .fondo-azul { height: calc(672 * var(--u)); }
 
 /* Colección final: azul por defecto, a color al pasar el mouse */
@@ -142,8 +142,8 @@
 
 /* Exposiciones destacadas: fondo azul a todo el ancho */
 .carrusel.dos .vista::before {
-  content: ""; position: absolute; top: calc(31 * var(--u)); bottom: 0; left: 50%; width: 100vw;
-  transform: translateX(-50%); background: var(--azul);
+  content: ""; position: absolute; top: calc(18 * var(--u)); height: calc(668 * var(--u)); left: 50%; width: 100vw;
+  transform: translateX(-50%); background: url(../assets/icons/forma-fondo-azul.svg) 0 0 / 100% 100% no-repeat;
 }
 .flecha {
   position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
@@ -175,3 +175,89 @@
 }
 
 .carrusel-foto { z-index: 1; }
+
+/* ===== Formas orgánicas (bordes que aluden a los bordados) ===== */
+.tag.forma { background: none; isolation: isolate; --et: 5; --eb: 6; }
+.tag.forma::before {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0;
+  top: calc(var(--et) * var(--u) * -1); bottom: calc(var(--eb) * var(--u) * -1);
+  background-size: 100% 100%; background-repeat: no-repeat;
+}
+.tag.azul.forma.v1::before { background-image: url(../assets/icons/forma-tag-azul-1.svg); }
+.tag.azul.forma.v2::before { background-image: url(../assets/icons/forma-tag-azul-2.svg); }
+.tag.rosa.forma.v1::before { background-image: url(../assets/icons/forma-tag-rosa-1.svg); }
+.tag.rosa.forma.v2::before { background-image: url(../assets/icons/forma-tag-rosa-2.svg); }
+.tag.forma { --d: 1.5; }
+.tag.forma.fino { --et: 0; --eb: .7; --d: 1; }
+.tag.forma.gran { --d: 1.2; }
+.tag.forma.ciudad { --d: -1; }
+.tag.forma.mid { --d: -.5; }
+.tag.forma.mid { --et: 2; --eb: 0; }
+.tag.forma.ciudad { --et: 3; --eb: 0; }
+.vista .tag.forma.gran { --et: 0; --eb: 2.7; }
+.coleccion .etiqueta.forma { --et: 1; --eb: 5; }
+
+.caja.forma {
+  background-color: transparent; background-size: 100% 100%; background-repeat: no-repeat;
+  padding: calc(var(--pt) * var(--u)) calc(var(--pr) * var(--u)) calc(30 * var(--u)) calc(var(--pl) * var(--u));
+}
+.caja.forma.origen { padding-top: calc(var(--pt) * var(--u)); }
+
+@media (max-width: 900px) {
+  .tag.forma { position: relative; left: auto; top: auto; --et: 3; --eb: 3; }
+  .tag.forma.ciudad, .tag.forma.mid, .tag.forma.fino { --et: 3; --eb: 3; }
+  .caja.forma { padding: 34px 28px 30px; }
+  .caja.forma.origen { padding-top: 34px; }
+}
+
+/* ===== Pausas por bordadora (escritorio) y aparición (celular) ===== */
+.pin, .marco { position: relative; }
+html.pin-on .marco { position: sticky; top: 0; height: 100vh; overflow: clip; }
+html.pin-on .escena { will-change: transform; }
+html.animado .persona .p { transition: opacity .7s ease, translate .7s ease; }
+html.animado .persona .p.oculto { opacity: 0; translate: 0 26px; }
+html.pin-on .hilo {
+  -webkit-mask-image: linear-gradient(#000, #000 calc(var(--rev, 0px) - 70px), transparent var(--rev, 0px));
+  mask-image: linear-gradient(#000, #000 calc(var(--rev, 0px) - 70px), transparent var(--rev, 0px));
+}
+@media (prefers-reduced-motion: reduce) { html.animado .persona .p { transition: none; } }
+
+/* ===== Foto grupal: cada bordadora se ilumina al pasar el cursor ===== */
+.grupo { overflow: hidden; background: none; }
+.grupo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.grupo .lit { opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+.grupo .lit.on { opacity: 1; }
+.grupo.sobre { cursor: pointer; }
+@media (max-width: 900px) { .escena .grupo, .grupo.p { position: relative; left: auto; top: auto; transform: none; } }
+
+/* ===== Flecha de scroll y menú de secciones (historia) ===== */
+.h-flecha { position: fixed; z-index: 30; left: 50%; bottom: 18px; margin-left: -13px; pointer-events: none; transition: opacity .4s ease; animation: h-rebota 1.6s ease-in-out infinite; }
+.h-flecha.oculta { opacity: 0; }
+@keyframes h-rebota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+.h-nav { position: fixed; z-index: 30; right: clamp(10px, 1.7vw, 26px); top: 50%; transform: translateY(-50%); }
+.h-pildora { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 46px; height: 150px; padding: 0; border: 0; cursor: pointer;
+  background: url(../assets/icons/forma-nav-pildora.svg) 0 0 / 100% 100% no-repeat; }
+.h-pildora:hover, .h-pildora:focus-visible { filter: brightness(1.06); }
+.h-marca { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--crema); opacity: .55; transition: height .35s ease, opacity .35s ease, border-radius .35s ease; }
+.h-marca.on { height: 30px; border-radius: 6px; opacity: 1; }
+.h-nav.abierto .h-pildora { visibility: hidden; }
+.h-panel { position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 340px; box-sizing: border-box; padding: 38px 38px 46px;
+  background: url(../assets/icons/forma-caja-148.svg) 0 0 / 100% 100% no-repeat; color: var(--crema); }
+.h-panel[hidden] { display: none; }
+.h-panel-top { display: flex; justify-content: space-between; align-items: center; font-family: "Bordadoras", sans-serif; text-transform: uppercase; font-size: 26px; line-height: 1; }
+.h-cerrar { border: 0; background: none; padding: 6px; cursor: pointer; }
+.h-lista { list-style: none; margin: 14px 0 0; padding: 0; }
+.h-lista li { position: relative; padding: 10px 0 12px; }
+.h-lista li::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(253,252,246,.35); }
+.h-lista li::before { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: calc(var(--p, 0) * 100%); background: var(--crema); z-index: 1; }
+.h-lista button { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; background: none; padding: 0; cursor: pointer; color: inherit; text-align: left; }
+.h-lista b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--crema); font: 600 13px "Open Sans", system-ui, sans-serif; }
+.h-lista li.on b { background: var(--azul); border-color: var(--azul); }
+.h-lista span { font-family: "Bordadoras", sans-serif; text-transform: uppercase; font-size: 26px; line-height: 1.1; }
+.h-lista li:not(.on) button { opacity: .8; }
+.h-lista button:hover { opacity: 1; }
+@media (max-width: 900px) {
+  .h-pildora { width: 36px; height: 120px; gap: 10px; }
+  .h-panel { width: min(300px, calc(100vw - 24px)); padding: 32px 30px 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .h-flecha { animation: none; } .h-marca { transition: none; } }

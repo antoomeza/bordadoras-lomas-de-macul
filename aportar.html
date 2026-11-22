@@ -22,7 +22,7 @@
   </nav>
 
   <main>
-    <div class="ap-cab"><h1 class="etq ap-tit"><span>comparte tu bordado</span></h1></div>
+    <div class="ap-cab"><h1 class="etq ap-tit f-comparte"><span>comparte tu bordado</span></h1></div>
 
     <form class="ap-panel" id="form-aporte" novalidate>
       <div class="ap-intro">
@@ -31,7 +31,7 @@
       </div>
 
       <section class="ap-seccion">
-        <h2 class="etq"><span>Sobre la obra</span></h2>
+        <h2 class="etq f-obra"><span>Sobre la obra</span></h2>
 
         <div class="ap-campo">
           <p class="ap-q" id="q-foto">1. Fotografía</p>
@@ -69,7 +69,7 @@
       </section>
 
       <section class="ap-seccion">
-        <h2 class="etq"><span>Sobre tu aporte</span></h2>
+        <h2 class="etq f-aporte"><span>Sobre tu aporte</span></h2>
 
         <div class="ap-campo">
           <label for="f-nombre">1. Tu nombre</label>
@@ -96,12 +96,12 @@
       </section>
 
       <section class="ap-seccion">
-        <h2 class="etq"><span>autorizaciones</span></h2>
+        <h2 class="etq f-aut"><span>autorizaciones</span></h2>
         <label class="ap-opcion larga"><input type="checkbox" id="f-aut1"><span>Autorizo el uso y la publicación de las fotografías enviadas en el archivo digital, para fines de documentación, investigación y difusión cultural, y declaro contar con los permisos necesarios para compartirlas.</span></label>
         <label class="ap-opcion larga"><input type="checkbox" id="f-aut2"><span>He leído cómo serán utilizados mis datos personales y comprendo que mi aporte será revisado antes de su publicación.</span></label>
       </section>
 
-      <div class="ap-envio"><button type="submit" class="etq" id="b-enviar"><span>Compartir mi aporte</span></button></div>
+      <div class="ap-envio"><button type="submit" class="etq f-enviar" id="b-enviar"><span>Compartir mi aporte</span></button></div>
     </form>
 
     <footer class="pie ap-pie"></footer>
@@ -109,11 +109,11 @@
 
   <!-- Agradecimiento (se muestra al compartir el aporte) -->
   <div class="aviso" id="aviso-gracias" role="dialog" aria-modal="true" aria-labelledby="g-tit" hidden>
-    <div class="aviso-caja">
-      <div class="aviso-tit"><h2 class="etq" id="g-tit"><span>gracias por ser parte de este archivo</span></h2></div>
+    <div class="aviso-caja" style="--forma-caja:url(../assets/icons/forma-ap-caja-gracias.svg)">
+      <div class="aviso-tit"><h2 class="etq f-gracias" id="g-tit"><span>gracias por ser parte de este archivo</span></h2></div>
       <p class="fuerte">Tu aporte nos ayuda a seguir reconstruyendo y preservando la historia de las Bordadoras Lomas de Macul.</p>
       <p style="margin-top:28px">La información enviada será revisada antes de incorporarse al archivo. Si necesitamos conocer más detalles sobre la obra, nos pondremos en contacto contigo.</p>
-      <div class="aviso-botones centro"><a class="etq azul" href="el-archivo.html" id="g-volver"><span>volver al archivo</span></a></div>
+      <div class="aviso-botones centro"><a class="etq azul f-volver" href="el-archivo.html" id="g-volver"><span>volver al archivo</span></a></div>
     </div>
   </div>
 
