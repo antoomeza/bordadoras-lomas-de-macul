@@ -1,55 +1,61 @@
-/* ===== Sobre el proyecto: bordado fijo y textos que van pasando ===== */
-body.proyecto { --mh: clamp(28px, 2.78vw, 40px); }
+/* ===== Sobre el proyecto: página estática (sin transiciones) ===== */
+/* Diseño de 1440 px de ancho; cada pieza se coloca con --x --y --w (px del diseño). */
+.pp { container-type: inline-size; position: relative; --u: calc(min(100cqw, 1440px) / 1440); height: calc(var(--u) * 2237); }
+.stage { position: relative; width: calc(var(--u) * 1440); height: 100%; margin: 0 auto; }
+.blq { display: contents; }
+.a { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y)); width: calc(var(--u) * var(--w)); }
 
-.pbloque { container-type: inline-size; width: 100%; max-width: 1440px; margin: 0 auto; --u: calc(100cqw / 1440); }
-.escena { display: grid; align-content: center; align-items: start; padding-block: calc(var(--u) * 40); }
+/* Banda rosa de abajo: de lado a lado de la pantalla */
+.banda { position: absolute; left: 0; right: 0; top: calc(var(--u) * 1870); height: calc(var(--u) * 388); background: url(../assets/icons/sobre-banda.svg) 0 0 / 100% 100% no-repeat; }
 
-.fig img { display: block; width: 100%; height: auto; }
-.txts { margin-top: calc(var(--u) * 11); }
-.txt { font-size: clamp(14px, calc(var(--u) * 16), 20px); line-height: 1.4; max-width: calc(var(--u) * 400); }
-.txt p { margin: 0; }
-.txt p + p { margin-top: 1.4em; }
-.txt b { font-weight: 700; }
-.txt i { font-style: italic; }
+.foto, .coll img { display: block; height: auto; }
+.fotoc { height: calc(var(--u) * var(--h)); }
+.fotoc img { position: absolute; display: block; }
+.fotoc .rec { left: 0; top: 0; width: 100%; height: 100%; z-index: 0; }
+.fotoc .foto { left: calc(100% * 19.4 / 658.4); top: calc(100% * 19.6 / 473.4); width: calc(100% * 623 / 658.4); z-index: 1; }
+.coll { display: contents; }
+.coll img { transform: rotate(var(--r, 0deg)); }
+.costura { display: block; height: auto; z-index: 2; }
 
-/* Rótulo azul con la tipografía propia */
-.tit {
-  --fs: clamp(34px, calc(var(--u) * 62), 62px);
-  display: inline-block; height: calc(var(--fs) * .629); padding: 0 calc(var(--fs) * .16);
-  margin-bottom: calc(var(--u) * 25 + 0px);
-  font-size: var(--fs); color: var(--crema); white-space: nowrap;
-  position: relative; isolation: isolate;
+/* Paneles de color */
+.panel { height: calc(var(--u) * var(--h)); }
+.panel.azul { background: url(../assets/icons/sobre-panel-azul.svg) 0 0 / 100% 100% no-repeat; }
+.panel.rosa { background: url(../assets/icons/sobre-panel-rosa.svg) 0 0 / 100% 100% no-repeat; }
+
+/* Rótulos con la tipografía propia */
+.tag {
+  height: calc(var(--u) * 44); display: flex; align-items: center; justify-content: center;
+  background: var(--f) 0 0 / 100% 100% no-repeat; color: var(--crema);
+  font-size: calc(var(--u) * 62); line-height: 1; white-space: nowrap; z-index: 1;
 }
-.tit::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: calc(var(--fs) * -.04); bottom: calc(var(--fs) * -.04); background: var(--forma) 0 0 / 100% 100% no-repeat; }
-.tit > span { display: block; height: 100%; line-height: calc(.629 + .25 + .04); }
+.tag > span { display: block; padding-top: .3em; }
 
-/* Escritorio: el bordado y los textos quedan a cada lado */
-.pbloque.izq .escena { grid-template-columns: calc(var(--u) * 424) calc(var(--u) * 400); column-gap: calc(var(--u) * 112); padding-left: calc(var(--u) * 260); }
-.pbloque.der .escena { grid-template-columns: calc(var(--u) * 400) calc(var(--u) * 401); column-gap: calc(var(--u) * 136); padding-left: calc(var(--u) * 260); }
-.pbloque.der .txts { order: 1; }
-.pbloque.der .fig { order: 2; }
+/* Textos */
+.tx { font-size: clamp(14px, calc(var(--u) * 16), 20px); line-height: 1.4; }
+.tx p { margin: 0; }
+.tx p + p { margin-top: 1.4em; }
+.tx b { font-weight: 700; }
+.tx i { font-style: italic; }
+.tx.cr { color: var(--crema); }
+.tx .linea { border: 0; height: calc(var(--u) * 3); margin: calc(var(--u) * 16.5) 0; background: url(../assets/icons/sobre-linea.svg) 0 0 / 100% 100% no-repeat; }
 
-/* Con JavaScript: la escena queda fija y los textos se turnan */
-.js .pbloque { height: calc(100svh - var(--mh) + (var(--n, 1) - 1) * 70svh); }
-.js .pbloque[data-n="2"] { --n: 2; }
-.js .pbloque[data-n="3"] { --n: 3; }
-.js .escena { position: sticky; top: var(--mh); height: calc(100svh - var(--mh)); min-height: 520px; }
-.js .txts { display: grid; }
-.js .txt { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease, visibility 0s .5s; }
-.js .txt.on { opacity: 1; visibility: visible; transform: none; transition: opacity .5s ease .1s, transform .5s ease .1s; }
-.txt + .txt { margin-top: 0; }
-html:not(.js) .txt + .txt { margin-top: calc(var(--u) * 80); }
-@media (prefers-reduced-motion: reduce) { .js .txt, .js .txt.on { transition: none; transform: none; } }
-
-/* Celular y tableta: imagen arriba, texto debajo */
-@media (max-width: 900px) {
-  .pbloque { --u: 1px; }
-  .pbloque .escena, .pbloque.izq .escena, .pbloque.der .escena { display: flex; flex-direction: column; align-items: stretch; gap: 18px; padding: 20px 20px 24px; }
-  .js .escena { min-height: 0; }
-  .fig, .pbloque.der .fig { order: 0; display: grid; place-items: center; }
-  .fig img { width: auto; max-width: 100%; max-height: min(36svh, 78vw); }
-  .txts, .pbloque.der .txts { order: 1; margin-top: 0; }
-  .txt { max-width: none; font-size: 15px; }
-  .tit { --fs: 36px; margin-bottom: 14px; }
-  .txt p + p { margin-top: 1em; }
+/* Celular y tableta: todo en una columna */
+@media (max-width: 1000px) {
+  .pp { height: auto; --m: 20px; padding-bottom: 40px; }
+  .banda { display: none; }
+  .stage { width: auto; max-width: 720px; height: auto; padding: 28px var(--m) 0; display: flex; flex-direction: column; gap: 56px; }
+  .blq { display: flex; flex-direction: column; gap: 18px; }
+  .a { position: static; width: auto; }
+  .tag { align-self: flex-start; width: calc(var(--w) * .8px); max-width: 100%; height: calc(44px * .8); font-size: calc(62px * .8); }
+  .tx { font-size: 15px; }
+  .fotoc { position: relative; width: 100%; max-width: 560px; height: auto; aspect-ratio: 658.4 / 473.4; margin: 0 auto; }
+  .b2 .panel, .costura { display: none; }
+  .b2 .tx.cr { color: var(--crema); padding: 26px 24px; background: url(../assets/icons/sobre-panel-azul.svg) 0 0 / 100% 100% no-repeat; }
+  .b2 .tx.cr:last-child { background-image: url(../assets/icons/sobre-panel-rosa.svg); }
+  .coll { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; align-items: center; }
+  .coll img { width: 100%; }
+  .b4 { background: var(--rosa); margin: 0 calc(var(--m) * -1); padding: 36px var(--m) 40px; }
+  .pp { background: linear-gradient(var(--crema) 0 0) top / 100% 100% no-repeat; }
+  .b4 .tx.cr { color: var(--crema); }
+  .tx .linea { height: 3px; margin: 14px 0; }
 }

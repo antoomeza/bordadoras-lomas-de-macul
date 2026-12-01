@@ -7,6 +7,7 @@ button { font: inherit; border-radius: 0; }
   font-family: "Bordadoras", sans-serif; text-transform: uppercase; font-weight: normal; font-size: 30px;
   color: var(--crema); background: none; border: 0; white-space: nowrap; text-decoration: none;
   position: relative; isolation: isolate;
+  left: auto; top: auto; width: auto; transform: none;   /* anula la regla .etq de la portada (style.css) */
 }
 .etq::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: var(--et, -1.5px); bottom: var(--eb, -1.5px); background: var(--forma) 0 0 / 100% 100% no-repeat; }
 .etq > span { display: block; height: 100%; line-height: 1.27; }

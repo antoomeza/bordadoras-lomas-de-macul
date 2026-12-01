@@ -1,0 +1,108 @@
+/* ===== El proceso del bordado ===== */
+/* Diseño de 1440 px de ancho; cada pieza se coloca con --x --y --w --h (px del diseño). */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.pr { container-type: inline-size; position: relative; overflow-x: clip; --u: calc(min(100cqw, 2400px) / 1440); height: calc(var(--u) * 3921); }
+.lienzo { position: relative; width: calc(var(--u) * 1440); height: 100%; margin: 0 auto; }
+.pasos { display: contents; list-style: none; margin: 0; padding: 0; }
+.a { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y)); width: calc(var(--u) * var(--w)); }
+
+/* Hilo punteado rosa, detrás de los pasos */
+.hilo { height: calc(var(--u) * var(--h)); pointer-events: none; z-index: 0; }
+
+/* Título */
+.ttl { height: calc(var(--u) * var(--h)); z-index: 2; background: url(../assets/proceso/titulo.svg) 0 0 / 100% 100% no-repeat; display: grid; place-items: center; }
+.ttl h2 { margin: 0; color: var(--crema); font-size: calc(var(--u) * var(--fs)); line-height: 1; white-space: nowrap; padding-top: .1em; }
+
+/* Pasos: cuadradito rosa con número + etiquetas azules */
+.paso { height: calc(var(--u) * var(--h)); z-index: 2; }
+.nn { position: absolute; z-index: 2; left: calc(var(--u) * var(--nx) - var(--u) * 18); top: calc(var(--u) * var(--ny) - var(--u) * 19); width: calc(var(--u) * 36); height: calc(var(--u) * 38);
+  background: url(../assets/proceso/numero.svg) 0 0 / 100% 100% no-repeat; color: var(--crema); font-size: calc(var(--u) * 56); line-height: 1; display: grid; place-items: center; padding: 0 calc(var(--u) * 2.4) calc(var(--u) * 7.4) 0; transform: rotate(-6deg); }
+.ls { position: absolute; left: 0; top: 0; width: 100%; height: 100%; color: var(--crema); font-size: calc(var(--u) * 45); text-align: center; white-space: nowrap; }
+.ls .l { position: absolute; left: 50%; top: calc(var(--u) * var(--ty)); transform: translateX(-50%); width: calc(var(--u) * var(--lw)); height: calc(var(--u) * var(--lh));
+  line-height: calc(var(--u) * var(--lh) + .31em); background: var(--s) 0 0 / 100% 100% no-repeat; }
+
+/* Franja azul con la secuencia de manos */
+.franja { left: calc(var(--u) * -37 - (100cqw - var(--u) * 1440) / 2); width: calc(var(--u) * 1571 + (100cqw - var(--u) * 1440)); height: calc(var(--u) * var(--h)); z-index: 1; background: url(../assets/proceso/franja.svg) 0 0 / 100% 100% no-repeat; }
+.secuencia { height: calc(var(--u) * var(--h)); z-index: 2; }
+.secuencia img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; animation: manos 1.8s infinite; }
+.secuencia img:nth-child(1) { opacity: 1; animation-name: m1; }
+.secuencia img:nth-child(2) { animation-name: m2; }
+.secuencia img:nth-child(3) { animation-name: m3; }
+.secuencia img:nth-child(4) { animation-name: m4; }
+/* 1 → 2 → 3 → 2 y vuelta a empezar, como un pasa-páginas */
+@keyframes m1 { 0%, 24.9% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes m2 { 0%, 24.9% { opacity: 0; } 25%, 49.9% { opacity: 1; } 50%, 74.9% { opacity: 0; } 75%, 100% { opacity: 0; } }
+@keyframes m3 { 0%, 49.9% { opacity: 0; } 50%, 74.9% { opacity: 1; } 75%, 100% { opacity: 0; } }
+@keyframes m4 { 0%, 74.9% { opacity: 0; } 75%, 100% { opacity: 1; } }
+
+/* Del dibujo al resultado final */
+.dib { height: calc(var(--u) * var(--h)); z-index: 2; }
+.dib > * { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y)); width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); }
+.dib .cuadro { background: url(../assets/proceso/cuadro-rosa.svg) 0 0 / 100% 100% no-repeat; }
+.dib .ft { object-fit: cover; display: block; transition: opacity .35s ease; }
+.dib .f2 { opacity: 0; }
+.dib .tdib { background: url(../assets/proceso/tag-dibujo.svg) 0 0 / 100% 100% no-repeat; color: var(--crema); font-size: calc(var(--u) * 44); }
+.dib .tdib .l { position: absolute; left: calc(50% + var(--u) * var(--lx)); top: calc(50% + var(--u) * var(--ly)); transform: translate(-50%, -50%) rotate(-7deg); white-space: nowrap; padding-top: .35em; line-height: 1; }
+.dib .cp { left: calc(var(--u) * var(--cx) - var(--u) * var(--w) / 2); display: grid; place-items: center; color: var(--crema); font-size: calc(var(--u) * 45); line-height: 1; white-space: nowrap;
+  background: url(../assets/proceso/etq-1.svg) 0 0 / 100% 100% no-repeat; transition: opacity .35s ease; }
+.dib .cp i { font-style: normal; transform: translateY(calc(var(--u) * 3.9)); }
+.dib .c2 { opacity: 0; background-image: url(../assets/proceso/etq-2.svg); }
+/* deslizador: a la izquierda el dibujo en tiza, a la derecha el tapiz final */
+.dib { --pos: 50%; }
+.dib .f2 { opacity: 1; clip-path: inset(0 0 0 var(--pos)); transition: none; }
+.dib[data-lado="2"] .c1, .dib[data-lado="1"] .c2 { opacity: 0; }
+.dib[data-lado="1"] .c1, .dib[data-lado="2"] .c2 { opacity: 1; }
+.dib .dib-h { z-index: 3; cursor: ew-resize; touch-action: pan-y; outline: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.dib-h::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--pos); width: calc(var(--u) * 3); margin-left: calc(var(--u) * -1.5); background: var(--crema); box-shadow: 0 0 6px rgba(0, 0, 0, .25); }
+.dib-h i { position: absolute; top: 50%; left: var(--pos); width: calc(var(--u) * 46); height: calc(var(--u) * 46); margin: calc(var(--u) * -23) 0 0 calc(var(--u) * -23); border-radius: 50%; background: var(--rosa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M11 8 5 14l6 6M17 8l6 6-6 6' fill='none' stroke='%23fdfcf6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 62% no-repeat; box-shadow: 0 2px 8px rgba(0, 0, 0, .3); transition: transform .2s ease; }
+.dib-h:hover i, .dib.arrastra .dib-h i { transform: scale(1.12); }
+.dib-h:focus-visible i { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+/* Texto, cita y colección */
+.tx { z-index: 2; color: #000; font-size: max(13px, calc(var(--u) * 16)); line-height: 1.375; }
+.tx p { margin: 0; } .tx p + p { margin-top: 1.375em; }
+.cit { z-index: 2; margin: 0; color: var(--azul); font-style: italic; text-align: right; }
+.cit p { margin: 0; font-size: max(15px, calc(var(--u) * 20)); line-height: 1.35; }
+.cit footer { margin-top: calc(var(--u) * 24); font-size: max(13px, calc(var(--u) * 16)); }
+.btn { display: block; height: calc(var(--u) * var(--h)); z-index: 1; }
+.btn img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.btn .duo { position: absolute; inset: 0; opacity: 0; transition: opacity .25s ease; }
+.btn:hover .duo, .btn:focus-visible .duo { opacity: 1; }
+.btn .ir { position: absolute; left: calc(100% * var(--tl) / var(--w)); top: calc(100% * var(--tt) / var(--h)); width: calc(100% * var(--tw) / var(--w)); height: calc(100% * var(--th) / var(--h)); display: grid; place-items: center;
+  background: url(../assets/proceso/ir-al-archivo.svg) 0 0 / 100% 100% no-repeat; color: var(--crema); font-size: calc(var(--u) * 51); line-height: 1; white-space: nowrap; }
+.btn .ir i { font-style: normal; padding-top: .2em; }
+
+/* ===== Celular y tableta: una sola columna ===== */
+@media (max-width: 1000px) {
+  .pr { height: auto; --u: .8px; padding: 36px 20px 60px; }
+  .lienzo { width: auto; max-width: 520px; height: auto; display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .a { position: relative; left: auto; top: auto; width: auto; }
+  .hilo { display: none; }
+  .ttl { --u: min(.8px, calc((100vw - 40px) / 640)); align-self: center; width: calc(var(--u) * 599); }
+  .pasos { display: flex; flex-direction: column; gap: 14px; margin: 44px 0 56px; padding-left: 4px; }
+  .paso { height: auto; width: auto; display: flex; align-items: center; gap: 4px; --u: min(.8px, calc((100vw - 40px) / 440)); }
+  .paso .nn { position: relative; left: auto; top: auto; flex: none; margin-right: -8px; z-index: 2; }
+  .paso .ls { position: relative; display: flex; flex-direction: column; align-items: flex-start; width: auto; height: auto; text-align: left; }
+  .paso .ls .l { position: relative; left: auto; top: auto; transform: none; width: auto; height: auto; padding: 0 calc(var(--u) * 20); min-width: calc(var(--u) * 80); background-size: 100% 100%; line-height: calc(var(--u) * 40 + .24em); }
+  .paso .ls .l + .l { margin-top: calc(var(--u) * -8); margin-left: calc(var(--u) * 14); }
+  .pr { --sw: min(calc(100vw - 16px), 544px); }
+  .franja { position: relative; left: 50%; transform: translateX(-50%); width: 100vw; height: calc(var(--sw) * .5494 + 100px); margin: 0; }
+  .secuencia { height: auto; aspect-ratio: 1006.5 / 553; width: var(--sw); align-self: center; margin: calc(var(--sw) * -.5494 - 50px) 0 50px; z-index: 2; }
+  .secuencia img { position: absolute; }
+  .dib { --u: min(.8px, calc((100vw - 40px) / 470)); height: calc(var(--u) * 640); width: calc(var(--u) * 465); align-self: center; margin-top: 52px; }
+  .dib > * { position: absolute; }
+  .dib .cp { left: calc(var(--u) * var(--cx) - var(--u) * var(--w) / 2); }
+  .tx { font-size: 16px; margin-top: 8px; }
+  .cit { margin-top: 28px; }
+  .cit p { font-size: 18px; }
+  .cit footer { font-size: 16px; }
+  .btn { position: relative; width: min(100%, 420px); height: auto; aspect-ratio: var(--w) / var(--h); margin: 40px auto 0; --u: calc(min(100vw - 40px, 420px) / var(--w)); }
+  .btn .ir { font-size: calc(var(--u) * 51); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .secuencia img { animation: none !important; }
+  .secuencia img:nth-child(n+2) { opacity: 0; }
+  .secuencia img:nth-child(1) { opacity: 1; }
+  .dib .ft, .dib .cp { transition: none; }
+}

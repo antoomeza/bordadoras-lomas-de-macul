@@ -1,0 +1,21 @@
+/* ===== Movimiento del sitio: transición entre páginas y aparición al hacer scroll ===== */
+
+/* Transición entre páginas (Chrome y Safari recientes; en otros navegadores simplemente se cambia de página) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.menu { view-transition-name: menu; }
+::view-transition-old(root) { animation: vt-sale .2s ease both; }
+::view-transition-new(root) { animation: vt-entra .45s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes vt-sale { to { opacity: 0; } }
+@keyframes vt-entra { from { opacity: 0; transform: translateY(18px); } }
+::view-transition-group(menu) { animation-duration: .25s; }
+
+/* Aparición con scroll: un leve fade y subida (solo si hay JavaScript y no se pidió menos movimiento) */
+.rv:not(.vis) { opacity: 0; translate: 0 26px; }
+.rv.vis { animation: rv-entra .8s cubic-bezier(.2, .7, .2, 1) var(--rvd, 0s) backwards; }
+@keyframes rv-entra { from { opacity: 0; translate: 0 26px; } }
+@media (prefers-reduced-motion: reduce) {
+  .rv:not(.vis) { opacity: 1; translate: none; }
+  .rv.vis { animation: none; }
+}

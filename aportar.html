@@ -9,12 +9,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/anim.css">
   <link rel="stylesheet" href="css/aportar.css">
 </head>
 <body class="aportar">
 
   <nav class="menu display" aria-label="Principal">
     <a href="index.html">inicio</a>
+    <a href="proceso.html">el proceso</a>
     <a href="historia-del-taller.html">historia del taller</a>
     <a href="el-archivo.html" aria-current="page">el archivo</a>
     <a href="sobre-el-proyecto.html">sobre el proyecto</a>
@@ -130,5 +132,6 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && gracias.classList.contains('abierto')) { gracias.classList.remove('abierto'); gracias.hidden = true; } });
   })();
   </script>
+  <script src="js/anim.js"></script>
 </body>
 </html>

@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/anim.css">
   <link rel="stylesheet" href="css/archivo.css">
   <link rel="stylesheet" href="css/aportar.css">
 </head>
@@ -16,6 +17,7 @@
 
   <nav class="menu display" aria-label="Principal">
     <a href="index.html">inicio</a>
+    <a href="proceso.html">el proceso</a>
     <a href="historia-del-taller.html">historia del taller</a>
     <a href="el-archivo.html" aria-current="page">el archivo</a>
     <a href="sobre-el-proyecto.html">sobre el proyecto</a>
@@ -44,27 +46,30 @@
 
   <section class="ficha" id="ficha" aria-label="Ficha del bordado">
     <button type="button" class="volver" id="f-volver" aria-label="Volver al archivo"><span>atrás</span></button>
-    <div class="f-pista" id="f-pista">
-      <div class="f-escena" id="f-escena">
-        <div class="f-ancho">
-          <div class="f-cuerpo">
-            <div class="f-img" id="f-imgbox"><img id="f-img" alt=""></div>
-            <div class="f-lado" id="f-lado">
-              <h2 class="display" id="f-nombre"></h2>
-              <div class="f-paneles">
-                <div class="f-texto f-p" id="f-p1">
-                  <blockquote class="f-cita" id="f-cita"><p class="f-q" id="f-q"></p><p class="f-qa" id="f-qa"></p></blockquote>
-                  <p class="f-rep" id="f-rep"></p>
-                </div>
-                <div class="f-tabla f-p" id="f-tabla"></div>
-                <div class="f-otras f-p" id="f-otras"><p>Otras categorías:</p><div class="f-chips" id="f-chips"></div></div>
+    <div class="f-pagina">
+      <div class="f-pista" id="f-pista">
+        <div class="f-escena" id="f-escena">
+          <div class="f-ancho" id="f-ancho">
+            <div class="f-cuerpo">
+              <div class="f-img" id="f-imgbox"><img id="f-img" alt=""></div>
+              <div class="f-lado" id="f-lado">
+                <h2 class="f-nombre" id="f-nombre"></h2>
+                <p class="f-hecho" id="f-hecho">Hecho por</p>
+                <p class="f-autora" id="f-autora"></p>
+                <blockquote class="f-cita" id="f-cita"><p class="f-q" id="f-q"></p><p class="f-qa" id="f-qa"></p></blockquote>
+                <p class="f-rep" id="f-rep"></p>
+                <div class="f-tabla" id="f-tabla"></div>
+                <div class="f-otras" id="f-otras"><p>Otras categorías:</p><div class="f-chips" id="f-chips"></div></div>
               </div>
-              <span class="f-flecha" id="f-flecha" aria-hidden="true"><svg viewBox="0 0 24 14" width="24" height="14"><path d="M2 2l10 9.5L22 2" fill="none" stroke="#2e599f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </div>
           </div>
+          <button type="button" class="f-baja" id="f-baja">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4v18M7 15.5l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Baja para ver el bordado en grande</span>
+          </button>
         </div>
-        <figure class="f-grande" id="f-grande"><img id="f-img2" alt="" loading="lazy"></figure>
       </div>
+      <figure class="f-grande" id="f-grande"><img id="f-img2" alt=""></figure>
     </div>
     <footer class="pie"></footer>
   </section>
@@ -86,5 +91,6 @@
 
   <script src="data/bordados.js"></script>
   <script src="js/archivo.js"></script>
+  <script src="js/anim.js"></script>
 </body>
 </html>

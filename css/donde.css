@@ -6,7 +6,7 @@ body.donde { min-height: 100svh; display: flex; flex-direction: column; }
 
 .tit, .etq { display: block; width: max-content; font-weight: normal; color: var(--crema); white-space: nowrap; }
 .tit { --fs: clamp(34px, calc(var(--u) * 62), 62px); height: calc(var(--fs) * .629); padding: 0 calc(var(--fs) * .16); font-size: var(--fs); }
-.tit, .etq { position: relative; isolation: isolate; }
+.tit, .etq { position: relative; isolation: isolate; transform: none; left: auto; top: auto; background: none; }
 .tit::before, .etq::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: calc(var(--fs) * var(--et, 0) * -1); bottom: calc(var(--fs) * var(--eb, 0) * -1); background: var(--forma) 0 0 / 100% 100% no-repeat; }
 .tit { --forma: url(../assets/icons/forma-donde-titulo.svg); --et: .04; --eb: .04; }
 .etq { --et: .06; --eb: .06; }
