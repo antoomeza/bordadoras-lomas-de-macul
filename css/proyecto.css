@@ -1,20 +1,32 @@
 /* ===== Sobre el proyecto: página estática (sin transiciones) ===== */
 /* Diseño de 1440 px de ancho; cada pieza se coloca con --x --y --w (px del diseño). */
-.pp { container-type: inline-size; position: relative; --u: calc(min(100cqw, 1440px) / 1440); height: calc(var(--u) * 2237); }
+.pp { container-type: inline-size; position: relative; --u: calc(min(100cqw, 1440px) / 1440); height: calc(var(--u) * 2704); }
 .stage { position: relative; width: calc(var(--u) * 1440); height: 100%; margin: 0 auto; }
 .blq { display: contents; }
 .a { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y)); width: calc(var(--u) * var(--w)); }
 
 /* Banda rosa de abajo: de lado a lado de la pantalla */
-.banda { position: absolute; left: 0; right: 0; top: calc(var(--u) * 1870); height: calc(var(--u) * 388); background: url(../assets/icons/sobre-banda.svg) 0 0 / 100% 100% no-repeat; }
+.banda { position: absolute; left: 0; right: 0; top: calc(var(--u) * 1876); height: calc(var(--u) * 398); background: url(../assets/icons/sobre-banda.svg) 0 0 / 100% 100% no-repeat; }
 
-.foto, .coll img { display: block; height: auto; }
+.ob { display: block; position: relative; }
+.a.ob, .fotoc .ob { position: absolute; }
+.ob img { display: block; width: 100%; height: auto; }
 .fotoc { height: calc(var(--u) * var(--h)); }
-.fotoc img { position: absolute; display: block; }
+.fotoc .rec { position: absolute; display: block; }
 .fotoc .rec { left: 0; top: 0; width: 100%; height: 100%; z-index: 0; }
-.fotoc .foto { left: calc(100% * 19.4 / 658.4); top: calc(100% * 19.6 / 473.4); width: calc(100% * 623 / 658.4); z-index: 1; }
+.fotoc .ob { left: calc(100% * 19.4 / 658.4); top: calc(100% * 19.6 / 473.4); width: calc(100% * 623 / 658.4); z-index: 1; }
 .coll { display: contents; }
-.coll img { transform: rotate(var(--r, 0deg)); }
+.coll .ob { transform: rotate(var(--r, 0deg)); }
+.tx.ref { color: #1d1d1d; }
+
+/* Etiqueta «ir al bordado» al pasar el cursor por cada bordado */
+.ir-b { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 176); height: calc(var(--u) * 58); margin: calc(var(--u) * -29) 0 0 calc(var(--u) * -88); display: grid; place-items: center; background: url(../assets/icons/forma-tag-rosa-1.svg) 0 0 / 100% 100% no-repeat; color: var(--crema); font-size: calc(var(--u) * 32); line-height: 1; white-space: nowrap; opacity: 0; transform: scale(.8) rotate(-4deg); transition: opacity .2s ease, transform .25s ease; pointer-events: none; z-index: 3; }
+.ir-b i { font-style: normal; padding-top: .25em; }
+.ob img { transition: transform .3s ease, filter .3s ease; }
+.ob:hover .ir-b, .ob:focus-visible .ir-b { opacity: 1; transform: scale(1) rotate(-4deg); }
+.ob:hover img, .ob:focus-visible img { filter: drop-shadow(0 10px 12px rgba(46, 89, 159, .35)); }
+.ob:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; }
+@media (hover: none) { .ir-b { opacity: 1; transform: rotate(-4deg); top: auto; bottom: 8px; margin-top: 0; } }
 .costura { display: block; height: auto; z-index: 2; }
 
 /* Paneles de color */
@@ -53,9 +65,12 @@
   .b2 .tx.cr { color: var(--crema); padding: 26px 24px; background: url(../assets/icons/sobre-panel-azul.svg) 0 0 / 100% 100% no-repeat; }
   .b2 .tx.cr:last-child { background-image: url(../assets/icons/sobre-panel-rosa.svg); }
   .coll { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; align-items: center; }
-  .coll img { width: 100%; }
+  .coll .ob { width: 100%; position: relative; left: auto; top: auto; }
+  .ir-b { --u: .8px; }
+  .b4, .b5 { }
   .b4 { background: var(--rosa); margin: 0 calc(var(--m) * -1); padding: 36px var(--m) 40px; }
   .pp { background: linear-gradient(var(--crema) 0 0) top / 100% 100% no-repeat; }
   .b4 .tx.cr { color: var(--crema); }
+  .b4 .tag { align-self: center; }
   .tx .linea { height: 3px; margin: 14px 0; }
 }

@@ -46,3 +46,11 @@
   }
   poner(50);
 })();
+
+/* Fotos de los pasos: en pantallas táctiles, un toque alterna entre duotono y color original */
+(function () {
+  'use strict';
+  document.querySelectorAll('.paso .fo').forEach(function (f) {
+    f.addEventListener('click', function () { if (!matchMedia('(hover: hover)').matches) f.classList.toggle('ver'); });
+  });
+})();

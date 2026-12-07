@@ -17,6 +17,8 @@
     actual = n;
     for (var i = 0; i < fotos.length; i++) fotos[i].classList.toggle('on', i + 1 === n);
     cont.classList.toggle('sobre', n > 0);
+    var bs = document.querySelectorAll('.gb');
+    for (var b = 0; b < bs.length; b++) bs[b].classList.toggle('on', +bs[b].getAttribute('data-b') === n);
   }
   function en(e) {
     var r = cont.getBoundingClientRect();

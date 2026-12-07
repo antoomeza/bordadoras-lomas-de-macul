@@ -65,9 +65,9 @@
 .conoce { height: calc(var(--u) * var(--h)); z-index: 2; color: var(--crema); font-family: "Bordadoras", sans-serif; text-transform: uppercase; }
 .conoce > span { position: absolute; display: block; font-size: calc(var(--u) * var(--fs)); line-height: 1; white-space: nowrap; background: 0 0 / 100% 100% no-repeat; }
 .conoce i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-style: normal; padding: .28em 0 0; }
-.conoce .c1 { left: calc(var(--u) * 49); top: 0; width: calc(var(--u) * 183); height: calc(var(--u) * 68); background-image: url(../assets/historia/n-conoce.svg); }
+.conoce .c1 { left: calc(var(--u) * 57.8); top: 0; width: calc(var(--u) * 162.8); height: calc(var(--u) * 73.2); background-image: url(../assets/historia/n-conoce.svg); }
 .conoce .c1 i { transform: rotate(-8deg); }
-.conoce .c2 { left: 0; top: calc(var(--u) * 40); width: calc(var(--u) * 288); height: calc(var(--u) * 83); background-image: url(../assets/historia/n-las-bordadoras.svg); }
+.conoce .c2 { left: 0; top: calc(var(--u) * 59.1); width: calc(var(--u) * 282.3); height: calc(var(--u) * 91.5); background-image: url(../assets/historia/n-las-bordadoras.svg); }
 .conoce .c2 i { transform: rotate(-7deg); }
 
 /* Foto grupal interactiva */
@@ -75,6 +75,13 @@
 .grupo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .grupo .lit { opacity: 0; transition: opacity .25s ease; pointer-events: none; }
 .grupo .lit.on { opacity: 1; }
+/* biografía corta al pasar por cada bordadora */
+.gb { z-index: 2; height: calc(var(--u) * var(--h)); display: flex; align-items: center; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s .25s; pointer-events: none; box-sizing: border-box; color: var(--azul); }
+.gb.on { opacity: 1; visibility: visible; transition: opacity .25s ease; }
+.gt { position: relative; padding-left: calc(var(--u) * 15); }
+.gb .gt::before { content: ""; position: absolute; left: 0; top: calc(var(--u) * 4); bottom: 0; width: calc(var(--u) * 3); background: url(../assets/historia/linea-punteada.svg) 0 0 / 100% calc(var(--u) * 133) repeat-y; }
+.gt { font-size: calc(var(--u) * 16); line-height: normal; }
+.gt p { margin: 0; } .gt p + p { margin-top: 1em; }
 .grupo.sobre { cursor: pointer; }
 .costura { height: calc(var(--u) * var(--h)); z-index: 3; pointer-events: none; }
 
@@ -86,7 +93,7 @@
 .coleccion .ir { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y)); width: calc(var(--u) * var(--w)); }
 
 /* ===== Ventanitas ===== */
-.mv { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; padding: 16px; background: rgba(46, 89, 159, .55); overflow: auto; }
+.mv { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; padding: 16px; background: rgba(46, 89, 159, .7); overflow: auto; }
 .mv.abierto { display: grid; }
 .mv { overflow-x: hidden; }
 .mv.abierto { animation: mv-fondo .3s ease both; }
@@ -114,6 +121,12 @@
 .mv .cj.mc { color: var(--crema); z-index: 2; } .mv .cj.mq { color: var(--crema); z-index: 1; }
 .mv .cj { padding-bottom: calc(var(--u) * 16); }
 .mv .mq b { font-weight: 600; }
+/* Citas de las biografías: sin caja, a la derecha y con línea punteada */
+.mv .mq2 { z-index: 3; color: var(--crema); font-size: calc(var(--u) * 16); line-height: 1.36; text-align: left; }
+.mv .mq2 p { margin: 0; }
+.mv .mq2 p + p { margin-top: 1.36em; }
+.mv .mq2 b { font-weight: 600; }
+.mv .ml { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y)); width: calc(var(--u) * 3); height: calc(var(--u) * var(--h)); z-index: 3; background: url(../assets/historia/linea-punteada.svg) 0 0 / 100% calc(var(--u) * 133) repeat-y; }
 .mv .tx { font-size: calc(var(--u) * 16); }
 
 /* Celular y tableta: todo en una columna */
@@ -130,7 +143,7 @@
   .tg { width: calc(var(--u) * var(--w)); max-width: 100%; }
   .tg.tit { --u: var(--ut); align-self: center; margin-top: 8px; }
   .tg.yr { margin-top: 20px; }
-  .conoce { align-self: center; width: calc(var(--u) * 288); }
+  .conoce { align-self: center; width: calc(var(--u) * 282.3); }
   .cj { width: 100%; min-height: 0; padding: 30px 28px 32px; margin-top: -6px; }
   .tx { font-size: 15px; }
   .q, .cap { font-size: 15px; width: auto; }
@@ -142,6 +155,10 @@
   .mk { width: 100%; max-width: 420px; height: auto; aspect-ratio: calc(var(--w) / var(--h)); align-self: center; }
   .grupo { width: 100%; height: auto; aspect-ratio: 777 / 510; }
   .grupo .costura { display: none; }
+  .gb { display: none; width: 100%; height: auto; --u: 1px; }
+  .gb.on { display: block; }
+  .gb .gt::before { width: 3px; top: 2px; background-size: 100% 133px; }
+  .gt { font-size: 15px; padding-left: 16px; }
   .coleccion { position: relative; width: 100%; height: auto; aspect-ratio: 1057.5 / 512; }
   .coleccion .ir { left: calc(100% * var(--x) / 1057.5); top: calc(100% * var(--y) / 512); width: calc(100% * var(--w) / 1057.5); height: auto; aspect-ratio: calc(var(--w) / var(--h)); font-size: calc(var(--u) * var(--fs)); }
   .ev.grupo-ev { align-items: center; gap: 22px; }
@@ -159,6 +176,8 @@
   .mv .mt .l + .l { margin-top: -6px; }
   .mv .cj { width: 100%; padding: 26px 24px 28px; min-height: 0; text-align: left !important; }
   .mv .tx { font-size: 15px; }
+  .mv .ml { display: none; }
+  .mv .mq2 { width: auto; align-self: stretch; box-sizing: border-box; padding: 2px 0 2px 16px; margin: 4px 14px 8px 14px; border-left: 3px dashed var(--rosa); font-size: 15px; color: var(--crema); }
 }
 
 /* ===== Flecha de scroll y menú de secciones (historia) ===== */

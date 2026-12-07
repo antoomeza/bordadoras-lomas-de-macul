@@ -2,7 +2,7 @@
 /* Diseño de 1440 px de ancho; cada pieza se coloca con --x --y --w --h (px del diseño). */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.pr { container-type: inline-size; position: relative; overflow-x: clip; --u: calc(min(100cqw, 2400px) / 1440); height: calc(var(--u) * 3921); }
+.pr { container-type: inline-size; position: relative; overflow-x: clip; --u: calc(min(100cqw, 2400px) / 1440); height: calc(var(--u) * 4578); }
 .lienzo { position: relative; width: calc(var(--u) * 1440); height: 100%; margin: 0 auto; }
 .pasos { display: contents; list-style: none; margin: 0; padding: 0; }
 .a { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y)); width: calc(var(--u) * var(--w)); }
@@ -17,10 +17,21 @@
 /* Pasos: cuadradito rosa con número + etiquetas azules */
 .paso { height: calc(var(--u) * var(--h)); z-index: 2; }
 .nn { position: absolute; z-index: 2; left: calc(var(--u) * var(--nx) - var(--u) * 18); top: calc(var(--u) * var(--ny) - var(--u) * 19); width: calc(var(--u) * 36); height: calc(var(--u) * 38);
-  background: url(../assets/proceso/numero.svg) 0 0 / 100% 100% no-repeat; color: var(--crema); font-size: calc(var(--u) * 56); line-height: 1; display: grid; place-items: center; padding: 0 calc(var(--u) * 2.4) calc(var(--u) * 7.4) 0; transform: rotate(-6deg); }
+  background: url(../assets/proceso/numero.svg) 0 0 / 100% 100% no-repeat; color: var(--crema); font-size: calc(var(--u) * 56); line-height: 1; display: grid; place-items: center; padding: 0 calc(var(--u) * 2.4) calc(var(--u) * 7.4) 0; transform: rotate(var(--r, -6deg)); }
 .ls { position: absolute; left: 0; top: 0; width: 100%; height: 100%; color: var(--crema); font-size: calc(var(--u) * 45); text-align: center; white-space: nowrap; }
-.ls .l { position: absolute; left: 50%; top: calc(var(--u) * var(--ty)); transform: translateX(-50%); width: calc(var(--u) * var(--lw)); height: calc(var(--u) * var(--lh));
+.ls .l { position: absolute; left: calc(50% + var(--u) * var(--lx, 0)); top: calc(var(--u) * var(--ty)); transform: translateX(-50%); width: calc(var(--u) * var(--lw)); height: calc(var(--u) * var(--lh));
   line-height: calc(var(--u) * var(--lh) + .31em); background: var(--s) 0 0 / 100% 100% no-repeat; }
+
+.cab { display: contents; }
+.paso .d { position: absolute; left: calc(var(--u) * var(--dx)); top: calc(var(--u) * var(--dy)); width: calc(var(--u) * var(--dw)); margin: 0; color: #000; font-size: max(13px, calc(var(--u) * 16)); line-height: 1.1; }
+/* Fotos del paso a paso: duotono, y al pasar el cursor se ve el color original */
+.paso .fo, .paso .pun { position: absolute; left: calc(var(--u) * var(--dx)); top: calc(var(--u) * var(--dy)); width: calc(var(--u) * var(--dw)); height: calc(var(--u) * var(--dh)); margin: 0; }
+.paso .fo { outline: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.paso .fo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.paso .fo .fc { opacity: 0; transition: opacity .35s ease; }
+.paso .fo:hover .fc, .paso .fo:focus-visible .fc, .paso .fo.ver .fc { opacity: 1; }
+.paso .fo:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+.paso .pun { pointer-events: none; z-index: 1; }
 
 /* Franja azul con la secuencia de manos */
 .franja { left: calc(var(--u) * -37 - (100cqw - var(--u) * 1440) / 2); width: calc(var(--u) * 1571 + (100cqw - var(--u) * 1440)); height: calc(var(--u) * var(--h)); z-index: 1; background: url(../assets/proceso/franja.svg) 0 0 / 100% 100% no-repeat; }
@@ -78,10 +89,15 @@
   .pr { height: auto; --u: .8px; padding: 36px 20px 60px; }
   .lienzo { width: auto; max-width: 520px; height: auto; display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .a { position: relative; left: auto; top: auto; width: auto; }
-  .hilo { display: none; }
+  .hilo, .paso .pun { display: none; }
   .ttl { --u: min(.8px, calc((100vw - 40px) / 640)); align-self: center; width: calc(var(--u) * 599); }
   .pasos { display: flex; flex-direction: column; gap: 14px; margin: 44px 0 56px; padding-left: 4px; }
-  .paso { height: auto; width: auto; display: flex; align-items: center; gap: 4px; --u: min(.8px, calc((100vw - 40px) / 440)); }
+  .paso { height: auto; width: auto; display: flex; flex-direction: column; align-items: stretch; gap: 12px; --u: min(.8px, calc((100vw - 40px) / 440)); }
+  .paso .cab { display: flex; align-items: center; gap: 4px; }
+  .paso .d, .paso .fo { position: relative; left: auto; top: auto; width: auto; }
+  .paso .d { font-size: 16px; line-height: 1.3; padding-left: 4px; }
+  .paso .fo { height: auto; width: min(100%, calc(var(--dw) * 1.1px)); aspect-ratio: var(--dw) / var(--dh); margin-left: 4px; }
+  .pasos { gap: 34px !important; }
   .paso .nn { position: relative; left: auto; top: auto; flex: none; margin-right: -8px; z-index: 2; }
   .paso .ls { position: relative; display: flex; flex-direction: column; align-items: flex-start; width: auto; height: auto; text-align: left; }
   .paso .ls .l { position: relative; left: auto; top: auto; transform: none; width: auto; height: auto; padding: 0 calc(var(--u) * 20); min-width: calc(var(--u) * 80); background-size: 100% 100%; line-height: calc(var(--u) * 40 + .24em); }
@@ -104,5 +120,5 @@
   .secuencia img { animation: none !important; }
   .secuencia img:nth-child(n+2) { opacity: 0; }
   .secuencia img:nth-child(1) { opacity: 1; }
-  .dib .ft, .dib .cp { transition: none; }
+  .dib .ft, .dib .cp, .paso .fo .fc { transition: none; }
 }
