@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;1,400;1,600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261201">
+  <link rel="stylesheet" href="css/style.css?v=20261219">
   <link rel="stylesheet" href="css/anim.css?v=20261201">
-  <link rel="stylesheet" href="css/proceso.css?v=20261207">
+  <link rel="stylesheet" href="css/proceso.css?v=20261219">
 </head>
 <body>
 
@@ -26,6 +26,14 @@
     <a href="sobre-el-proyecto.html">sobre el proyecto</a>
     <a href="donde-encontrarlas.html">donde encontrarlas</a>
   </nav>
+    <div class="mbar">
+    <a class="mbar-t display" href="index.html">bordadoras lomas de macul</a>
+    <button type="button" class="mbar-b" id="mbar-b" aria-expanded="false" aria-controls="mbar-p" aria-label="Abrir menú"><svg viewBox="0 0 11 8" width="11" height="8" aria-hidden="true"><path d="M.7 1h9.6M.7 4h9.6M.7 7h9.6" stroke="#fdfcf6" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+    <div class="mpanel" id="mbar-p" hidden>
+      <div class="mpanel-top"><span>menú</span><button type="button" class="mpanel-x" id="mbar-x" aria-label="Cerrar menú"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#fdfcf6" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+      <ol class="mlista"><li><a href="index.html"><b>1</b><span>inicio</span></a></li><li><a href="proceso.html" aria-current="page"><b>2</b><span>el proceso</span></a></li><li><a href="historia-del-taller.html"><b>3</b><span>historia del taller</span></a></li><li><a href="el-archivo.html"><b>4</b><span>el archivo</span></a></li><li><a href="sobre-el-proyecto.html"><b>5</b><span>sobre el proyecto</span></a></li><li><a href="donde-encontrarlas.html"><b>6</b><span>donde encontrarlas</span></a></li></ol>
+    </div>
+  </div>
 
   <main class="pr" id="proceso"><h1 class="sr">El proceso del bordado</h1><div class="lienzo"><img class="a hilo" src="assets/proceso/hilo.svg" alt="" aria-hidden="true" style="--x:390;--y:348.78;--w:655.6;--h:1519.22"><div class="a ttl" style="--x:420;--y:136;--w:599;--h:80;--fs:96"><h2 class="display">proceso del bordado</h2></div><ol class="pasos"><li class="a paso" style="--x:271.5;--y:345.41;--w:360;--h:100"><div class="cab"><span class="nn display" style="--nx:102.74;--ny:-5.41;--r:5.66deg">1</span><span class="ls display"><span class="l" style="--lw:147;--lh:40;--lx:-4.0;--ty:0.16;--s:url(../assets/proceso/etq-1.svg)">marcar y</span><span class="l" style="--lw:214;--lh:43;--lx:-0.5;--ty:31.0;--s:url(../assets/proceso/etq-2.svg)">cortar la tela</span></span></div><p class="d" style="--dx:25.5;--dy:87.59;--dw:309">Primero se marca y corta la tela de la medida deseada. Los bordados que más se realizan son de 20x20, 30x30 y menos comúnmente de 40x40 centímetros.</p></li>
 <li class="a paso" style="--x:832;--y:665;--w:360;--h:100"><div class="cab"><span class="nn display" style="--nx:37.4;--ny:0.2;--r:-6.28deg">2</span><span class="ls display"><span class="l" style="--lw:268;--lh:40;--lx:-3;--ty:0;--s:url(../assets/proceso/etq-1.svg)">orillar el tapiz</span></span></div><p class="d" style="--dx:5;--dy:56;--dw:321">Para orillar la tela se realiza una puntada en el contorno de la obra para protegerla.</p><figure class="fo" tabindex="0" style="--dx:69;--dy:133;--dw:192;--dh:141" aria-label="Borde de la tela orillado con una puntada en zigzag blanca"><img class="fd" src="assets/proceso/p2-duo.webp" alt="Borde de la tela orillado con una puntada en zigzag blanca"><img class="fc" src="assets/proceso/p2-color.webp" alt="" aria-hidden="true"></figure><img class="pun" src="assets/proceso/puntada-h.svg" alt="" aria-hidden="true" style="--dx:76;--dy:118;--dw:83;--dh:29.5"></li>
@@ -39,6 +47,7 @@
 
   <script src="js/proceso.js?v=20261207"></script>
   <script src="js/anim.js"></script>
+  <script src="js/menu.js?v=20261219"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5a4a31a392e14783aa3de8c552812edf"}'></script>
   <!-- End Cloudflare Web Analytics -->

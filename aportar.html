@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261201">
+  <link rel="stylesheet" href="css/style.css?v=20261219">
   <link rel="stylesheet" href="css/anim.css?v=20261201">
   <link rel="stylesheet" href="css/aportar.css?v=20261201">
 </head>
@@ -26,6 +26,14 @@
     <a href="sobre-el-proyecto.html">sobre el proyecto</a>
     <a href="donde-encontrarlas.html">donde encontrarlas</a>
   </nav>
+  <div class="mbar">
+    <a class="mbar-t display" href="index.html">bordadoras lomas de macul</a>
+    <button type="button" class="mbar-b" id="mbar-b" aria-expanded="false" aria-controls="mbar-p" aria-label="Abrir menú"><svg viewBox="0 0 11 8" width="11" height="8" aria-hidden="true"><path d="M.7 1h9.6M.7 4h9.6M.7 7h9.6" stroke="#fdfcf6" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+    <div class="mpanel" id="mbar-p" hidden>
+      <div class="mpanel-top"><span>menú</span><button type="button" class="mpanel-x" id="mbar-x" aria-label="Cerrar menú"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#fdfcf6" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+      <ol class="mlista"><li><a href="index.html"><b>1</b><span>inicio</span></a></li><li><a href="proceso.html"><b>2</b><span>el proceso</span></a></li><li><a href="historia-del-taller.html"><b>3</b><span>historia del taller</span></a></li><li><a href="el-archivo.html"><b>4</b><span>el archivo</span></a></li><li><a href="sobre-el-proyecto.html"><b>5</b><span>sobre el proyecto</span></a></li><li><a href="donde-encontrarlas.html"><b>6</b><span>donde encontrarlas</span></a></li></ol>
+    </div>
+  </div>
 
   <main>
     <div class="ap-cab"><h1 class="etq ap-tit f-comparte"><span>comparte tu bordado</span></h1></div>
@@ -137,6 +145,7 @@
   })();
   </script>
   <script src="js/anim.js?v=20261201"></script>
+  <script src="js/menu.js?v=20261219"></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5a4a31a392e14783aa3de8c552812edf"}'></script>
   <!-- End Cloudflare Web Analytics -->

@@ -270,7 +270,7 @@
     function medir() {
       if (!enFicha || !mq.matches) { limpiar(); return; }
       lado.style.transform = ''; caja.style.transform = ''; ancho.style.transform = ''; caja.classList.remove('crece');
-      var menu = document.querySelector('.menu'), mh = menu ? menu.offsetHeight : 0, vh = window.innerHeight, H = vh - mh;
+      var menu = document.querySelector('.menu'); if (!menu || !menu.offsetHeight) menu = document.querySelector('.mbar'); var mh = menu ? menu.offsetHeight : 0, vh = window.innerHeight, H = vh - mh;
       escena.style.setProperty('--fh', Math.max(260, H - 56 - 64) + 'px');   /* la foto se limita al alto disponible; los textos nunca se achican */
       var k = 1;
       /* si la ficha no cabe entera en pantallas bajas, primero se desplaza el contenido; luego hay una pausa y recién ahí crece la foto */

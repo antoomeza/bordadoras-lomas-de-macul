@@ -52,7 +52,7 @@
 .tx .linea { border: 0; height: calc(var(--u) * 3); margin: calc(var(--u) * 16.5) 0; background: url(../assets/icons/sobre-linea.svg) 0 0 / 100% 100% no-repeat; }
 
 /* Celular y tableta: todo en una columna */
-@media (max-width: 1000px) {
+@media (min-width: 801px) and (max-width: 1000px) {
   .pp { height: auto; --m: 20px; padding-bottom: 40px; }
   .banda { display: none; }
   .stage { width: auto; max-width: 720px; height: auto; padding: 28px var(--m) 0; display: flex; flex-direction: column; gap: 56px; }
@@ -73,4 +73,34 @@
   .b4 .tx.cr { color: var(--crema); }
   .b4 .tag { align-self: center; }
   .tx .linea { height: 3px; margin: 14px 0; }
+}
+
+/* ===== Celular (diseño de 390 px del Figma) ===== */
+@media (max-width: 800px) {
+  .pp { height: auto; --m: 36px; background: none; padding-bottom: 0; }
+  .banda, .costura, .panel, .fotoc, .coll { display: none; }
+  .stage { width: auto; max-width: 560px; height: auto; padding: 27px 0 0; display: flex; flex-direction: column; gap: 0; }
+  .blq { display: flex; flex-direction: column; gap: 0; }
+  .a { position: static; width: auto; }
+  .tag { align-self: center; width: auto; max-width: 100%; height: 37px; padding: 0 22px; font-size: 40px; min-width: 150px; background-size: 100% 100%; }
+  .tx { font-size: 15px; line-height: 21px; margin: 0 var(--m); }
+  .tx p + p { margin-top: 21px; }
+  .b1 .tx { margin-top: 28px; }
+  .b1 .tag { width: 235px; }
+  .b2 { margin-top: 62px; }
+  .b2 .tag { position: relative; left: 0; top: 0; z-index: 2; margin-bottom: -18px; }
+  .b2 .tx.cr { margin: 0 26px; padding: 44px 26px 34px; background: url(../assets/icons/sobre-panel-azul.svg) 0 0 / 100% 100% no-repeat; }
+  .b2 .tx.cr:last-child { margin-top: 0; padding: 36px 26px 30px; background-image: url(../assets/icons/sobre-panel-rosa.svg); }
+  .b2 h2.tag:nth-of-type(2) { margin-top: 28px; width: 162px; height: 74px; white-space: normal; text-align: center; line-height: 1; padding: 0 12px; }
+  .b3 { margin-top: 56px; }
+  .b3 .tx { margin-top: 44px; margin-left: 39px; margin-right: 36px; }
+  .b3 .tx .linea { margin: 20px 0; }
+  .b4 { margin-top: 60px; background: var(--rosa); padding: 30px 0 52px; }
+  .b4 .tag { margin-bottom: 42px; }
+  .b4 .tx.cr { color: var(--crema); margin: 0 39px; }
+  .b6 { margin-top: 28px; }
+  .b6 .tag, .b5 .tag { align-self: flex-start; margin-left: 39px; }
+  .b6 .tx, .b5 .tx { margin: 26px 39px 0; }
+  .b5 { margin-top: 26px; padding-bottom: 60px; }
+  .b5 .tx p + p { margin-top: 36px; }
 }

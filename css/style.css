@@ -147,14 +147,66 @@ body {
 
 .pie { height: clamp(46px, 6.6vw, 95px); background: url(../assets/icons/forma-footer.svg) 0 0 / 100% 100% no-repeat; }
 
-/* ===== Móvil y tablet ===== */
+/* ===== Móvil y tablet (diseño de celular de 390 px, escala con el ancho) ===== */
 @media (max-width: 800px) {
-  .menu { display: flex; overflow-x: auto; scrollbar-width: none; }
-  .menu::-webkit-scrollbar { display: none; }
-  .menu a { flex: 0 0 auto; height: 38px; padding: .2em 20px 0; font-size: 20px; }
+  /* portada: collage de 6 bordados (los otros 4 quedan fuera de la pantalla) */
+  .portada { overflow: hidden; }
+  .collage { width: 100%; left: 0; transform: none; aspect-ratio: 390 / 272; font-size: 0; }
+  .collage img { display: none; }
+  .collage img:nth-of-type(2) { display: block; --x: 15.90% !important; --y: 11.07% !important; --w: 44.93% !important; --r: 6.62deg !important; }
+  .collage img:nth-of-type(3) { display: block; --x: 45.04% !important; --y: 13.58% !important; --w: 46.56% !important; --r: 2.72deg !important; }
+  .collage img:nth-of-type(4) { display: block; --x: 82.82% !important; --y: 13.14% !important; --w: 51.42% !important; --r: 4.63deg !important; }
+  .collage img:nth-of-type(6) { display: block; --x: 19.32% !important; --y: 61.33% !important; --w: 50.32% !important; --r: -8.15deg !important; }
+  .collage img:nth-of-type(7) { display: block; --x: 59.21% !important; --y: 64.67% !important; --w: 45.32% !important; --r: 4.03deg !important; }
+  .collage img:nth-of-type(9) { display: block; --x: 95.62% !important; --y: 60.28% !important; --w: 44.36% !important; --r: -12.06deg !important; }
+  .titulo { font-size: 12.6cqw; top: 27.3%; gap: .18em; }
 
-  .bloque, .bloque:nth-child(1), .bloque:nth-child(2) { margin: 0 24px; gap: 16px; }
+  /* texto de introducción */
+  .intro { padding: 41px 0 31px; gap: 45px; }
+  .bloque, .bloque:nth-child(1), .bloque:nth-child(2) { margin: 0 0 0 25px; gap: 16px; }
+  .costura, .bloque:nth-child(2) .costura { width: 29px; margin-top: 0; }
+  .bloque:nth-child(1) p { flex: 0 1 272px; }
+  .bloque:nth-child(2) p { flex: 0 1 287px; }
 
-  .accesos { aspect-ratio: auto; --u: .95px; display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 64px 0 90px; }
-  .etq { position: relative; left: auto; top: auto; transform: none; flex: none; }
+  /* cita */
+  .cita { background-size: auto 100%; background-position: center; padding: 36px 41px 32px; }
+  .cita div { max-width: 308px; }
+  .cita blockquote { font-size: 22px; line-height: 29.7px; }
+  .cita p { font-size: 16px; line-height: 22.4px; margin: 14px 7px 0 0; }
+
+  /* accesos: etiquetas más chicas, en las posiciones del diseño de celular */
+  .accesos { --u: calc(100cqw / 520); aspect-ratio: 390 / 1103; padding: 0; display: block; }
+  .etq { position: absolute; }
+  .etq:nth-child(1) { --cx: 48.58% !important; --cy: 8.54% !important; }
+  .etq:nth-child(2) { --cx: 46.71% !important; --cy: 21.53% !important; }
+  .etq:nth-child(3) { --cx: 47.32% !important; --cy: 37.16% !important; transform: translate(-50%, -50%) rotate(-26.28deg); }
+  .etq:nth-child(4) { --cx: 47.69% !important; --cy: 51.40% !important; }
+  .etq:nth-child(5) { --cx: 46.90% !important; --cy: 63.34% !important; }
+
+  .pie { height: 46px; }
+}
+
+/* ===== Menú de celular (barra rosa + tres rayitas) ===== */
+.mbar { display: none; }
+@media (max-width: 800px) {
+  .menu { display: none; }
+  .mbar { display: block; position: sticky; top: 0; z-index: 40; height: 28px; background: var(--rosa); }
+  .mbar-t { position: absolute; left: 16px; top: 0; height: 28px; display: flex; align-items: center; padding-top: 3px; color: var(--crema); text-decoration: none; font-size: 22px; line-height: 1; white-space: nowrap; }
+  .mbar-b { position: absolute; right: 0; top: 0; width: 46px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .mbar-b svg { display: block; margin-right: 1px; }
+  .mbar-b:focus-visible, .mbar-t:focus-visible { outline: 2px solid var(--crema); outline-offset: -3px; }
+  .mpanel { position: absolute; right: 6px; top: 34px; width: min(310px, calc(100vw - 12px)); box-sizing: border-box; padding: 34px 32px 42px;
+    background: url(../assets/icons/forma-caja-148.svg) 0 0 / 100% 100% no-repeat; color: var(--crema); }
+  .mpanel[hidden] { display: none; }
+  .mpanel-top { display: flex; justify-content: space-between; align-items: center; font-family: "Bordadoras", sans-serif; text-transform: uppercase; font-size: 26px; line-height: 1; }
+  .mpanel-x { border: 0; background: none; padding: 6px; cursor: pointer; }
+  .mlista { list-style: none; margin: 12px 0 0; padding: 0; }
+  .mlista li { position: relative; }
+  .mlista li::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(253,252,246,.35); }
+  .mlista a { display: flex; align-items: center; gap: 14px; padding: 10px 0 12px; color: inherit; text-decoration: none; }
+  .mlista b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--crema); font: 600 13px "Open Sans", system-ui, sans-serif; }
+  .mlista a[aria-current="page"] b { background: var(--azul); border-color: var(--azul); }
+  .mlista span { font-family: "Bordadoras", sans-serif; text-transform: uppercase; font-size: 26px; line-height: 1.1; padding-top: .2em; }
+  .mlista a:not([aria-current="page"]) { opacity: .85; }
+  .mlista a:hover, .mlista a:focus-visible { opacity: 1; }
 }
