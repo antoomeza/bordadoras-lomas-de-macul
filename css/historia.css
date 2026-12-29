@@ -210,3 +210,8 @@
   .h-panel { width: min(300px, calc(100vw - 24px)); padding: 32px 30px 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .h-flecha { animation: none; } .h-marca { transition: none; } }
+
+/* Respaldo para navegadores sin unidades cqw (Safari < 16): usa el ancho de la ventana */
+@supports not (width: 1cqw) {
+  html .hl { --u: calc(min(100vw, 1440px) / 1440); }
+}

@@ -104,3 +104,9 @@
   .b5 { margin-top: 26px; padding-bottom: 60px; }
   .b5 .tx p + p { margin-top: 36px; }
 }
+
+/* Respaldo para navegadores sin unidades cqw (Safari < 16): usa el ancho de la ventana */
+@supports not (width: 1cqw) {
+  html .pp { --u: calc(min(100vw, 1440px) / 1440); }
+  @media (max-width: 800px) { html .pp { --u: calc(min(100vw, 1440px) / 1440); } }
+}

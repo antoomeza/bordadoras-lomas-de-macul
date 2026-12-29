@@ -39,3 +39,8 @@ a.enlace:focus-visible { outline: 3px solid var(--rosa); outline-offset: 4px; }
   .col > p:not(.enlace) { max-width: none; margin-top: 18px; }
   .dd .enlace { margin-top: 20px; }
 }
+
+/* Respaldo para navegadores sin unidades cqw (Safari < 16): usa el ancho de la ventana */
+@supports not (width: 1cqw) {
+  html .dd { --u: calc(min(100vw, 1440px) / 1440); }
+}

@@ -186,3 +186,13 @@
   .pr .lienzo .btn:nth-of-type(2) { left: calc(var(--m) * 58.1); top: calc(var(--m) * 3471.75); width: calc(var(--m) * 273.7); height: calc(var(--m) * 260.3); margin: 0; }
   .pr .lienzo .btn:nth-of-type(2) .ir { left: calc(var(--m) * 89.8); top: calc(var(--m) * 108.75); width: calc(var(--m) * 111.56); height: calc(var(--m) * 29.42); font-size: calc(var(--m) * 31.5); }
 }
+
+/* Respaldo para navegadores sin unidades cqw (Safari < 16): usa el ancho de la ventana */
+@supports not (width: 1cqw) {
+  html .pr { --u: calc(min(100vw, 2400px) / 1440); }
+  html .pr .franja { left: calc(var(--u) * -37 - (100vw - var(--u) * 1440) / 2); width: calc(var(--u) * 1571 + (100vw - var(--u) * 1440)); }
+  @media (max-width: 800px) {
+    html .pr { --m: calc(min(100vw, 560px) / 390); }
+    html .pr .lienzo .franja { left: calc(var(--m) * -56 - (100vw - var(--m) * 390) / 2); width: calc(var(--m) * 523.3 + (100vw - var(--m) * 390)); }
+  }
+}

@@ -210,3 +210,13 @@ body {
   .mlista a:not([aria-current="page"]) { opacity: .85; }
   .mlista a:hover, .mlista a:focus-visible { opacity: 1; }
 }
+
+/* Respaldo para navegadores sin unidades cqw (Safari < 16): usa el ancho de la ventana */
+@supports not (width: 1cqw) {
+  html .titulo { font-size: calc(max(100vw, 900px) * .07135); }
+  html .accesos { --u: calc(min(100vw, 1440px) / 1440); }
+  @media (max-width: 800px) {
+    html .titulo { font-size: 12.6vw; }
+    html .accesos { --u: calc(100vw / 520); }
+  }
+}
