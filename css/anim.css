@@ -1,15 +1,18 @@
 /* ===== Movimiento del sitio: transición entre páginas y aparición al hacer scroll ===== */
 
-/* Transición entre páginas (Chrome y Safari recientes; en otros navegadores simplemente se cambia de página) */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-}
-.menu { view-transition-name: menu; }
-::view-transition-old(root) { animation: vt-sale .2s ease both; }
-::view-transition-new(root) { animation: vt-entra .45s cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes vt-sale { to { opacity: 0; } }
-@keyframes vt-entra { from { opacity: 0; transform: translateY(18px); } }
-::view-transition-group(menu) { animation-duration: .25s; }
+/* Barrido rosa y azul al cambiar de página (funciona en todos los navegadores; lo dirige js/barrido.js) */
+html::before, html::after { content: ""; position: fixed; inset: 0; z-index: 99999; pointer-events: none; transform: translateX(-106%); will-change: transform; }
+html::before { background: var(--rosa, #ff5a96); }
+html::after { background: var(--azul, #2e599f); }
+html::before, html::after { --borde: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 200' preserveAspectRatio='none'%3E%3Cpath d='M0 0H8C14 10 4 22 10 34S4 58 9 70 3 94 10 106 5 130 9 142 4 170 8 200H0Z' fill='black'/%3E%3C/svg%3E"); }
+html.bw-in::before, html.bw-in::after { transform: none; }
+html.bw-out::before { animation: bw-cubre .46s cubic-bezier(.65, 0, .35, 1) both; }
+html.bw-out::after { animation: bw-cubre .46s cubic-bezier(.65, 0, .35, 1) .14s both; }
+html.bw-in.bw-salir::after { animation: bw-descubre .5s cubic-bezier(.65, 0, .35, 1) .05s both; }
+html.bw-in.bw-salir::before { animation: bw-descubre .5s cubic-bezier(.65, 0, .35, 1) .19s both; }
+@keyframes bw-cubre { from { transform: translateX(-106%); } to { transform: translateX(0); } }
+@keyframes bw-descubre { from { transform: translateX(0); } to { transform: translateX(106%); } }
+@media (prefers-reduced-motion: reduce) { html::before, html::after { display: none; } }
 
 /* Aparición con scroll: un leve fade y subida (solo si hay JavaScript y no se pidió menos movimiento) */
 .rv:not(.vis) { opacity: 0; translate: 0 26px; }
